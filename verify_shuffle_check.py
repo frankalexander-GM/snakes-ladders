@@ -3,14 +3,14 @@ import os
 
 base = "C:/Users/PC/Downloads"
 
-for label, fname in [('PC', 'serpientes_y_escaleras_craft.html'), 
+for label, fname in [('PC', 'serpientes_y_escaleras_craft.html'),
                      ('Mobile', 'serpientes_y_escaleras_mobile.html'),
                      ('App', 'snakes-android/build-assets/game-src.html')]:
     if "App" in label:
         full = f"C:/Users/PC/Documents/pagina web/devplay/{fname}"
     else:
         full = f"{base}/{fname}"
-    
+
     html = open(full, encoding='utf-8').read()
     match = re.search(r'async function generateMagoChallenge\(\) \{([^}]+)\}', html, re.S)
     if match:
